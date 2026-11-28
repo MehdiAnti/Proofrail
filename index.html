@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1018">
+    <meta name="description" content="PROOFRAIL — evidence-driven AI software engineering.">
+    <title>PROOFRAIL — Mission Control</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#overview" aria-label="Proofrail home"><span class="brand-mark"><i></i><i></i><i></i></span><span>PROOFRAIL</span></a>
+        <div class="workspace-switcher"><span class="workspace-dot"></span><span>Personal workspace</span><span class="chevron">⌄</span></div>
+        <div class="nav-label">WORKSPACE</div>
+        <nav class="nav-list">
+          <a class="nav-item active" href="#overview" data-view="overview"><span class="nav-icon">◫</span>Overview</a>
+          <a class="nav-item" href="#missions" data-view="missions"><span class="nav-icon">⌘</span>Missions<span class="nav-count" id="mission-nav-count">0</span></a>
+          <a class="nav-item" href="#evidence" data-view="evidence"><span class="nav-icon">▤</span>Evidence ledger</a>
+          <a class="nav-item" href="#quality" data-view="quality"><span class="nav-icon">◇</span>Quality gates</a>
+        </nav>
+        <div class="nav-label integrations-label">CONNECTED TOOLS</div>
+        <div class="integration-row"><span class="github-mark">◉</span><span>GitHub</span><span class="connection-state">Not connected</span></div>
+        <div class="sidebar-bottom">
+          <div class="sidebar-status"><span class="status-pulse"></span><span>Local workspace active</span></div>
+          <button class="user-card" id="export-data"><span class="avatar">P</span><span class="user-meta"><strong>My workspace</strong><small>Export workspace data</small></span><span class="more">···</span></button>
+        </div>
+      </aside>
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumbs"><span>Workspace</span><span class="crumb-sep">/</span><strong id="breadcrumb-current">Overview</strong></div>
+          <div class="topbar-actions"><span class="environment-pill"><i></i> LOCAL ENVIRONMENT</span><button class="icon-button" id="help-button" aria-label="About Proofrail">?</button><span class="top-avatar">P</span></div>
+        </header>
+        <div id="view-root" class="view-root" tabindex="-1"></div>
+      </main>
+    </div>
+    <dialog id="mission-dialog" class="modal">
+      <form id="mission-form">
+        <div class="modal-header"><div><div class="eyebrow">NEW WORK ITEM</div><h2>Create a mission</h2><p>Define the outcome. Proofrail will help you track the work and its evidence.</p></div><button type="button" class="icon-button close-dialog" aria-label="Close">×</button></div>
+        <label class="field-label" for="mission-title">Mission name</label><input id="mission-title" name="title" maxlength="100" required placeholder="e.g. Add secure session handling">
+        <label class="field-label" for="mission-description">Desired outcome</label><textarea id="mission-description" name="description" rows="3" maxlength="600" placeholder="What should be true when this work is complete?"></textarea>
+        <label class="field-label" for="mission-repo">Repository URL <span class="optional">OPTIONAL</span></label><input id="mission-repo" name="repository" type="url" placeholder="https://github.com/owner/repository">
+        <div class="modal-footer"><button type="button" class="button button-quiet close-dialog">Cancel</button><button type="submit" class="button button-primary">Create mission →</button></div>
+      </form>
+    </dialog>
+    <dialog id="evidence-dialog" class="modal">
+      <form id="evidence-form">
+        <div class="modal-header"><div><div class="eyebrow">AUDIT TRAIL</div><h2>Add evidence</h2><p>Record what happened. Never mark an action as verified without reviewing the proof.</p></div><button type="button" class="icon-button close-dialog" aria-label="Close">×</button></div>
+        <label class="field-label" for="evidence-title">Evidence title</label><input id="evidence-title" name="title" maxlength="120" required placeholder="e.g. Unit tests passed">
+        <label class="field-label" for="evidence-kind">Evidence type</label><select id="evidence-kind" name="kind"><option value="test">Test result</option><option value="review">Code review</option><option value="security">Security check</option><option value="change">Code change</option><option value="note">Manual note</option></select>
+        <label class="field-label" for="evidence-detail">Details / output</label><textarea id="evidence-detail" name="detail" rows="4" maxlength="2000" required placeholder="Paste the relevant command, result, commit, or observation..."></textarea>
+        <label class="field-label" for="evidence-status">Verification status</label><select id="evidence-status" name="status"><option value="recorded">Recorded — not independently verified</option><option value="verified">Verified — I have inspected the evidence</option><option value="blocked">Blocked / failed</option></select>
+        <div class="modal-footer"><button type="button" class="button button-quiet close-dialog">Cancel</button><button type="submit" class="button button-primary">Save evidence →</button></div>
+      </form>
+    </dialog>
+    <dialog id="about-dialog" class="modal modal-small">
+      <div class="modal-header"><div><div class="eyebrow">THE OPERATING PRINCIPLE</div><h2>Trust, but verify.</h2></div><button type="button" class="icon-button close-dialog" aria-label="Close">×</button></div>
+      <p class="body-copy">Proofrail separates declared intent, recorded activity, and verified outcomes — so progress is never confused with proof.</p>
+      <div class="about-note"><span class="status-pulse"></span>This MVP stores data in this browser only. GitHub authorization and remote execution are not enabled.</div>
+    </dialog>
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>
